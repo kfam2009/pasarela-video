@@ -542,7 +542,7 @@ async function ver(req, res, t, accion) {
     const info = db.prepare(`SELECT e.titulo, c.id AS cid, c.nombre, c.sitio, (c.logo IS NOT NULL AND c.logo <> '') AS tiene_logo
         FROM eventos e JOIN clientes c ON c.id = e.cliente_id WHERE e.id = ?`).get(tk.acceso.evento_id) || {};
     const marca = info.cid ? { nombre: info.nombre, sitio: info.sitio || '', logo: info.tiene_logo ? `/logo/${info.cid}` : '' } : null;
-    return enviar(res, 200, reproductor({ token: t, hlsUrl, titulo: info.titulo, marca, tvDir: config.tvDominio || `${req.headers.host}/tele` }), 'text/html; charset=utf-8', cabecerasReproductor(tk.acceso));
+    return enviar(res, 200, reproductor({ token: t, hlsUrl, titulo: info.titulo, marca, tvDir: config.tvDominio || '' }), 'text/html; charset=utf-8', cabecerasReproductor(tk.acceso));
   }
   if (req.method !== 'POST') return json(res, 405, { error: 'Método no permitido' });
   if (tk.error) return json(res, 200, tk);
