@@ -500,7 +500,7 @@ async function api(req, res, partes) {
     if (existe && existe.revocado) return json(res, 409, { error: 'Esa entrada fue anulada.' });
     const horas = Math.min(Math.max(Number(body.horas) || 24, 1), 168);
     const l = linkDeAcceso(req, ev, comprador, horas);
-    return json(res, existe ? 200 : 201, { comprador, url: l.url, vence: l.vence, nueva: !existe });
+    return json(res, existe ? 200 : 201, { comprador, url: l.url, url_tv: l.url.replace('/ver/', '/tele?t='), vence: l.vence, nueva: !existe });
   }
 
   // DELETE /api/v1/eventos/:id/accesos/:comprador  (devolución: anula la entrada)
